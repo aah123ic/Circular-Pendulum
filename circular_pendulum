@@ -26,7 +26,7 @@ y0 = [theta_0, p_theta_0]
 
 t_span = (0.0, 10.0)
 t_eval = np.linspace(t_span[0], t_span[1], 10000)
-sol = solve_ivp(my_derivs, t_span, y0, t_eval=t_eval, method='DOP853', rtol=1e-11, atol=1e-13)
+sol = solve_ivp(my_derivs, t_span, y0, t_eval=t_eval, method = 'DOP853', rtol = 1e-11, atol = 1e-13)
 
 
 phi_sim = sol.y[0] -Omega*sol.t
@@ -35,12 +35,12 @@ phi_wrapped = np.mod(phi_sim + np.pi, 2*np.pi)-np.pi
 import plotly.graph_objects as go
 
 fig = go.Figure()
-fig.add_trace(go.Scatter(x=sol.t, y=phi_wrapped,mode='lines'))
+fig.add_trace(go.Scatter(x=sol.t, y=phi_wrapped,mode = 'lines'))
 fig.show()
 
-plt.figure(figsize=(10, 4))
+plt.figure(figsize = (10, 4))
 line, = plt.plot(sol.t, phi_wrapped)
-plt.axhline(np.pi/2, color='red', linestyle='--', label=r'Stable $\pi/2$')
+plt.axhline(np.pi/2, color = 'red', linestyle='--', label = r'Stable $\pi/2$')
 plt.xlabel('Time (s)')
 plt.ylabel('Angle (rad)')
 plt.legend()
