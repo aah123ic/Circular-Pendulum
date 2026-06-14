@@ -1,0 +1,54 @@
+import numpy as np
+import matplotlib.pyplot as plt
+m = 1
+l = 1
+R = 0.1
+g = 9.81
+Omega = 60
+
+def V_eff(phi):
+    return (-1)*m*R*l*(Omega**2)* np.sin(phi)
+E_sep = V_eff(3*np.pi/2)
+fig, ax = plt.subplots(figsize = (10, 7))
+energies_lib = np.linspace(0.15*E_sep, 0.95*E_sep, 7)
+for q in energies_lib:
+    phi_traj = np.linspace(0, 2*np.pi, 2000)
+    p_sq = 2*m*(l**2)*(q - V_eff(phi_traj))
+    my_m = p_sq >= 0
+    p_pos = np.sqrt(p_sq[my_m])
+    phi_valid = phi_traj[my_m]
+    ax.plot(phi_valid, p_pos, color = "blue", linewidth=0.8, alpha = 0.7)
+    ax.plot(phi_valid, (-1)*p_pos, color = "blue", linewidth = 0.8,alpha= 0.7)
+
+energies_rot = np.linspace(1.05*E_sep, 2.0*E_sep, 6)
+for E in energies_rot:
+    phi_traj = np.linspace(0, 2*np.pi, 2000)
+    p_sq = 2*m*(l**2)*(E - V_eff(phi_traj))
+    p_pos = np.sqrt(p_sq[my_m])
+    phi_valid = phi_traj[my_m]
+
+    ax.plot(phi_valid, p_pos, color = 'green',linewidth = 0.8, alpha = 0.7)
+    ax.plot(phi_valid, (-1)*p_pos, color='green', linewidth  = 0.8, alpha = 0.7)
+
+# separtrix
+phi_sep = np.linspace(0, 2*np.pi, 2000)
+p_sep_sq = 2*m*(l**2)*(E_sep - V_eff(phi_sep))
+m_sep = p_sep_sq >= 0
+p_sep = np.sqrt(p_sep_sq[m_sep])
+phi_sep_valid = phi_sep[m_sep]
+ax.plot(phi_sep_valid, p_sep, color = 'red', linewidth = 2.5, label = 'Separatrix')
+ax.plot(phi_sep_valid, (-1)*p_sep, color='red', linewidth = 2.5)
+
+#   equilbria
+ax.plot(np.pi/2, 0, 'o', color = 'red', markersize=12, label = r'Stable: $\phi = \pi/2$')
+ax.plot(3*np.pi/2, 0, 'o', color = 'red', markersize = 12, label=r'Unstable: $\phi = 3\pi/2$')
+
+ax.set_ylim(-80, 80)
+ax.set_xlim(0,2*np.pi)
+ax.set_xlabel(r'$\phi$ (rad)')
+ax.set_ylabel(r'$\tilde{P}$')
+ax.legend(fontsize = 11)
+ax.grid(True, alpha=0.3)
+ax.set_xticks([0, np.pi/2, np.pi, 3*np.pi/2, 2*np.pi])
+ax.set_xticklabels(['0', r'$\pi/2$', r'$\pi$', r'$3\pi/2$', r'$2\pi$'])
+plt.show()
