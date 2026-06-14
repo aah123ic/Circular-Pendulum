@@ -35,7 +35,7 @@ phi_wrapped = np.mod(phi_sim + np.pi, 2*np.pi)-np.pi
 import plotly.graph_objects as go
 
 fig = go.Figure()
-fig.add_trace(go.Scatter(x=sol.t, y=phi_wrapped,mode = 'lines'))
+fig.add_trace(go.Scatter(x = sol.t, y = phi_wrapped,mode = 'lines'))
 fig.show()
 
 plt.figure(figsize = (10, 4))
